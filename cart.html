@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корзина</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Моя корзина</h1>
+    <nav>
+      <a href="products1.html">Страница 1</a>
+      <a href="products2.html">Страница 2</a>
+      <a href="products3.html">Страница 3</a>
+      <a href="products4.html">Страница 4</a>
+      <a href="products5.html">Страница 5</a>
+    </nav>
+  </header>
+  <div id="cart-items">
+  </div>
+  <script>
+
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartContainer = document.getElementById('cart-items');
+
+
+    if (cart.length === 0) {
+      cartContainer.innerHTML = '<p>Корзина пуста</p>';
+    } else {
+      cart.forEach((item, index) => {
+        const productDiv = document.createElement('div');
+        productDiv.className = 'cart-item';
+        productDiv.innerHTML = `
+          <img src="${item.image}" alt="${item.title}">
+          <h3>${item.title}</h3>
+          <p>${item.price}</p>
+          <button onclick="removeFromCart(${index})">Удалить</button>
+        `;
+        cartContainer.appendChild(productDiv);
+      });
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      window.location.reload();
+    }
+
+    document.getElementById('clear-cart-btn').addEventListener('click', () => {
+      cart = [];
+      localStorage.removeItem('cart');
+      renderCart();
+    });
+
+  </script>
+</body>
+</html>

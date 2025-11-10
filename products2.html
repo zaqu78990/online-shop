@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Товары - Страница 2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Онлайн магазин</h1>
+    <nav>
+      <a href="products1.html">Страница 1</a>
+      <a href="products2.html">Страница 2</a>
+      <a href="products3.html">Страница 3</a>
+      <a href="products4.html">Страница 4</a>
+      <a href="products5.html">Страница 5</a>
+      <a href="cart.html">Корзина</a>
+    </nav>
+  </header>
+  <div class="product-list">
+    <div class="product">
+      <img src="https://i.ebayimg.com/images/g/fz8AAOSwxbRme7bP/s-l1200.jpg" alt="Товар 1">
+      <h3>Товар 1</h3>
+      <p>Цена: 100$</p>
+      <button onclick="openModal('Товар 1', '100$', 'https://i.ebayimg.com/images/g/fz8AAOSwxbRme7bP/s-l1200.jpg')">Посмотреть</button>
+    </div>
+    <div class="product">
+      <img src="https://cdn1.ozone.ru/s3/multimedia-2/6842657270.jpg" alt="Товар 2">
+      <h3>Товар 2</h3>
+      <p>Цена: 200$</p>
+      <button onclick="openModal('Товар 2', '200$', 'https://cdn1.ozone.ru/s3/multimedia-2/6842657270.jpg')">Посмотреть</button>
+    </div>
+    <div class="product">
+      <img src="https://cdn1.ozone.ru/s3/multimedia-1-6/6984359898.jpg" alt="Товар 3">
+      <h3>Товар 3</h3>
+      <p>Цена: 300$</p>
+      <button onclick="openModal('Товар 3', '300$', 'https://cdn1.ozone.ru/s3/multimedia-1-6/6984359898.jpg')">Посмотреть</button>
+    </div>
+    <div class="product">
+      <img src="https://content1.rozetka.com.ua/goods/images/big/472355933.jpg" alt="Товар 4">
+      <h3>Товар 4</h3>
+      <p>Цена: 400$</p>
+      <button onclick="openModal('Товар 4', '400$', 'https://content1.rozetka.com.ua/goods/images/big/472355933.jpg')">Посмотреть</button>
+    </div>
+    <div class="product">
+      <img src="https://www.crossup.com.ua/wp-content/uploads/2024/07/ML574EVB_3.webp" alt="Товар 5">
+      <h3>Товар 5</h3>
+      <p>Цена: 500$</p>
+      <button onclick="openModal('Товар 5', '500$', 'https://www.crossup.com.ua/wp-content/uploads/2024/07/ML574EVB_3.webp')">Посмотреть</button>
+    </div>
+    <div class="product">
+      <img src="https://sartoreale.ru/upload/resize_cache/iblock/438/1020_1530_1/xd7xdaqwva6gjy0xdwj2lcahipme6kl5.jpg" alt="Товар 6">
+      <h3>Товар 6</h3>
+      <p>Цена: 600$</p>
+      <button onclick="openModal('Товар 6', '600$', 'https://sartoreale.ru/upload/resize_cache/iblock/438/1020_1530_1/xd7xdaqwva6gjy0xdwj2lcahipme6kl5.jpg')">Посмотреть</button>
+    </div>
+    <div class="product">
+      <img src="https://avatars.mds.yandex.net/get-mpic/5219318/2a0000018e14b6b0f793d8b10be5e7fdd225/orig" alt="Товар 7">
+      <h3>Товар 7</h3>
+      <p>Цена: 700$</p>
+      <button onclick="openModal('Товар 7', '700$', 'https://avatars.mds.yandex.net/get-mpic/5219318/2a0000018e14b6b0f793d8b10be5e7fdd225/orig')">Посмотреть</button>
+    </div>
+    <div class="product">
+      <img src="https://img.klubok.com/img/used/2018/10/16/19052/19052227_8.jpg" alt="Товар 8">
+      <h3>Товар 8</h3>
+      <p>Цена: 800$</p>
+      <button onclick="openModal('Товар 8', '800$', 'https://img.klubok.com/img/used/2018/10/16/19052/19052227_8.jpg')">Посмотреть</button>
+    </div>
+    <div class="product">
+      <img src="https://ir.ozone.ru/s3/multimedia-1-q/7344296270.jpg" alt="Товар 9">
+      <h3>Товар 9</h3>
+      <p>Цена: 900$</p>
+      <button onclick="openModal('Товар 9', '900$', 'https://ir.ozone.ru/s3/multimedia-1-q/7344296270.jpg')">Посмотреть</button>
+    </div>
+    <div class="product">
+      <img src="https://cdn1.boscooutlet.ru/upload/iblock/309/309d3e373ac7497fa4fddb9bb32b75af_502_660.jpg" alt="Товар 10">
+      <h3>Товар 10</h3>
+      <p>Цена: 1000₽</p>
+      <button onclick="openModal('Товар 10', '1000$', 'https://cdn1.boscooutlet.ru/upload/iblock/309/309d3e373ac7497fa4fddb9bb32b75af_502_660.jpg')">Посмотреть</button>
+    </div>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <img id="modal-image" src="" alt="Товар">
+      <h3 id="modal-title"></h3>
+      <p id="modal-price"></p>
+      <button class="add-to-cart-btn" onclick="addToCart()">Добавить в корзину</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

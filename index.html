@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход в магазин</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h2>Вход в магазин</h2>
+    <form id="login-form">
+      <input type="text" id="username" placeholder="Введите имя" required>
+      <input type="password" id="password" placeholder="Введите пароль" required>
+      <button type="submit">Войти</button>
+    </form>
+  </div>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      if (username && password) {
+        localStorage.setItem('user', username);
+        window.location.href = 'products1.html';
+      } else {
+        alert('Пожалуйста, введите данные!');
+      }
+    });
+  </script>
+</body>
+</html>
